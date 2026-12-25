@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QASRE LEAGUE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#081426;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#101f35;padding:25px 15px;
+ text-align:center;border-bottom:2px solid #f7bd32;
+}
+h1{color:#f7bd32;margin:0;font-size:30px}
+header p{color:#b8c5d6;margin:10px 0 0}
+nav{
+ display:flex;justify-content:center;gap:8px;
+ padding:15px 5px;flex-wrap:wrap;
+}
+button{
+ background:#172b45;color:white;border:1px solid #354963;
+ padding:11px 16px;border-radius:9px;
+ font-size:14px;cursor:pointer;
+}
+button.active,button:hover{
+ background:#f7bd32;color:#081426;
+}
+main{max-width:850px;margin:auto;padding:12px}
+section{
+ background:#102139;border:1px solid #263d59;
+ border-radius:13px;padding:17px;margin-bottom:16px;
+}
+h2{color:#f7bd32;margin-top:0}
+table{width:100%;border-collapse:collapse;text-align:center}
+th{color:#f7bd32}
+td,th{padding:12px 5px;border-bottom:1px solid #293d56}
+.empty{text-align:center;color:#aebdd0;padding:25px}
+footer{text-align:center;color:#8293aa;padding:25px}
+.page{display:none}
+.page.active{display:block}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏆 QASRE LEAGUE</h1>
+<p>لیگی قەسرێ • یەکگرتن، ڕکابەری، سەرکەوتن</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('standings',this)">🏆 ریزبەندی</button>
+<button onclick="showPage('matches',this)">⚽ یارییەکان</button>
+<button onclick="showPage('scorers',this)">🥇 گۆڵکاران</button>
+<button onclick="showPage('admin',this)">🔐 بەڕێوەبردن</button>
+</nav>
+
+<main>
+<div id="standings" class="page active">
+<section>
+<h2>🏆 خشتەی ریزبەندی</h2>
+<table>
+<thead>
+<tr>
+<th>#</th><th>تیم</th><th>یاری</th>
+<th>بردنەوە</th><th>گۆڵ</th><th>خاڵ</th>
+</tr>
+</thead>
+<tbody id="teams">
+<tr><td colspan="6" class="empty">هیچ تیمێک زیاد نەکراوە</td></tr>
+</tbody>
+</table>
+</section>
+</div>
+
+<div id="matches" class="page">
+<section>
+<h2>⚽ ئەنجامی یارییەکان</h2>
+<div class="empty">هیچ یارییەک تۆمار نەکراوە</div>
+</section>
+</div>
+
+<div id="scorers" class="page">
+<section>
+<h2>🥇 باشترین گۆڵکاران</h2>
+<div class="empty">هێشتا گۆڵکارێک تۆمار نەکراوە</div>
+</section>
+</div>
+
+<div id="admin" class="page">
+<section>
+<h2>🔐 بەڕێوەبردنی لیگەکە</h2>
+<p class="empty">بەشی چوونەژوورەوەی ئەدمین لە هەنگاوی داهاتوودا بە شێوەیەکی پارێزراو زیاد دەکەین.</p>
+</section>
+</div>
+</main>
+
+<footer>QASRE LEAGUE © 2026</footer>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ btn.classList.add('active');
+}
+</script>
+</body>
+</html>
